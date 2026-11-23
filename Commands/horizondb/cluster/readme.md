@@ -4,6 +4,12 @@ Manage HorizonDB Cluster
 
 ## Subgroups
 
+- [authentication](/Commands/horizondb/cluster/authentication/readme.md)
+: Manage Authentication
+
+- [microsoft-entra-administrator](/Commands/horizondb/cluster/microsoft-entra-administrator/readme.md)
+: Manage Microsoft Entra Administrator
+
 - [pool](/Commands/horizondb/cluster/pool/readme.md)
 : Manage HorizonDB Pool
 
