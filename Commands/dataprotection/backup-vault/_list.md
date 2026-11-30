@@ -123,10 +123,10 @@ Gets list of backup vault in a subscription or in a resource group.
         dataprotection backup-vault list -g sarath-rg
     ```
 
-### [2025-09-01](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5kYXRhcHJvdGVjdGlvbi9iYWNrdXB2YXVsdHM=/2025-09-01.xml) **Stable**
+### [2026-06-01](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5kYXRhcHJvdGVjdGlvbi9iYWNrdXB2YXVsdHM=/2026-06-01.xml) **Stable**
 
-<!-- mgmt-plane /subscriptions/{}/providers/microsoft.dataprotection/backupvaults 2025-09-01 -->
-<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.dataprotection/backupvaults 2025-09-01 -->
+<!-- mgmt-plane /subscriptions/{}/providers/microsoft.dataprotection/backupvaults 2026-06-01 -->
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.dataprotection/backupvaults 2026-06-01 -->
 
 #### examples
 

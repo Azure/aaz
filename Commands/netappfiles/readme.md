@@ -9,6 +9,9 @@ Manage Azure NetApp Files (ANF) Resources.
 - [account](/Commands/netappfiles/account/readme.md)
 : Manage Azure NetApp Files (ANF) Account Resources.
 
+- [cache](/Commands/netappfiles/cache/readme.md)
+: Manage Cache resources
+
 - [netappaccount](/Commands/netappfiles/netappaccount/readme.md)
 : Manage Azure NetApp Files (ANF) Account Resources
 
@@ -23,9 +26,6 @@ Manage Azure NetApp Files (ANF) Resources.
 
 - [snapshot](/Commands/netappfiles/snapshot/readme.md)
 : Manage Azure NetApp Files (ANF) Snapshot Resources.
-
-- [subvolume](/Commands/netappfiles/subvolume/readme.md)
-: Manage Azure NetApp Files (ANF) Subvolume Resources.
 
 - [usage](/Commands/netappfiles/usage/readme.md)
 : Get current subscription usages
