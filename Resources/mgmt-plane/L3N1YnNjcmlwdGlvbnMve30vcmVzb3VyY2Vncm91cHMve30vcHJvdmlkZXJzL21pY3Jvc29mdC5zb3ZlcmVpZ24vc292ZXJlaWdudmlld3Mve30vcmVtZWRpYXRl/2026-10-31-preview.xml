@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="mgmt-plane">
+  <resource id="/subscriptions/{}/resourcegroups/{}/providers/microsoft.sovereign/sovereignviews/{}/remediate" version="2026-10-31-preview" swagger="mgmt-plane/sovereign/ResourceProviders/Microsoft.Sovereign/Paths/L3N1YnNjcmlwdGlvbnMve3N1YnNjcmlwdGlvbklkfS9yZXNvdXJjZUdyb3Vwcy97cmVzb3VyY2VHcm91cE5hbWV9L3Byb3ZpZGVycy9NaWNyb3NvZnQuU292ZXJlaWduL3NvdmVyZWlnblZpZXdzL3tzb3ZlcmVpZ25WaWV3TmFtZX0vcmVtZWRpYXRl/V/MjAyNi0xMC0zMS1wcmV2aWV3"/>
+  <commandGroup name="sovereign sovereign-view">
+    <command name="remediate" version="2026-10-31-preview">
+      <resource id="/subscriptions/{}/resourcegroups/{}/providers/microsoft.sovereign/sovereignviews/{}/remediate" version="2026-10-31-preview" swagger="mgmt-plane/sovereign/ResourceProviders/Microsoft.Sovereign/Paths/L3N1YnNjcmlwdGlvbnMve3N1YnNjcmlwdGlvbklkfS9yZXNvdXJjZUdyb3Vwcy97cmVzb3VyY2VHcm91cE5hbWV9L3Byb3ZpZGVycy9NaWNyb3NvZnQuU292ZXJlaWduL3NvdmVyZWlnblZpZXdzL3tzb3ZlcmVpZ25WaWV3TmFtZX0vcmVtZWRpYXRl/V/MjAyNi0xMC0zMS1wcmV2aWV3"/>
+      <argGroup name="">
+        <arg type="ResourceGroupName" var="$Path.resourceGroupName" options="resource-group g" required="True" idPart="resource_group"/>
+        <arg type="string" var="$Path.sovereignViewName" options="sovereign-view-name" required="True" idPart="name">
+          <help short="The name of the Sovereign View resource."/>
+          <format pattern="^[a-zA-Z0-9-]{3,64}$"/>
+        </arg>
+        <arg type="SubscriptionId" var="$Path.subscriptionId" options="subscription" required="True" idPart="subscription"/>
+      </argGroup>
+      <argGroup name="Body">
+        <arg type="string" var="$body.dimensionType" options="dimension-type" required="True" group="Body">
+          <help short="The remediation dimension being addressed. Only &quot;DataResidency&quot; is currently supported for remediation."/>
+          <enum>
+            <item name="BusinessContinuity" value="&quot;BusinessContinuity&quot;"/>
+            <item name="ControlledNetworkExposure" value="&quot;ControlledNetworkExposure&quot;"/>
+            <item name="DataResidency" value="&quot;DataResidency&quot;"/>
+            <item name="EncryptionAtRest" value="&quot;EncryptionAtRest&quot;"/>
+            <item name="EncryptionInTransit" value="&quot;EncryptionInTransit&quot;"/>
+            <item name="EncryptionInUse" value="&quot;EncryptionInUse&quot;"/>
+          </enum>
+        </arg>
+        <arg type="object" var="$body.residencyRemediationRequest" options="residency-remediation-request residency-request" required="True" group="Body">
+          <help short="The residency-specific remediation request, present when dimensionType is &quot;DataResidency&quot;."/>
+          <arg type="object" var="$body.residencyRemediationRequest.configuration" options="configuration" required="True">
+            <help short="The residency remediation configuration."/>
+            <arg type="string" var="$body.residencyRemediationRequest.configuration.targetRegion" options="target-region" required="True">
+              <help short="The target region resources should be remediated into."/>
+            </arg>
+            <arg type="string" var="$body.residencyRemediationRequest.configuration.targetResourceGroupName" options="target-resource-group-name">
+              <help short="The default resource group the remediated resources should be created in, if different from their source resource group. Can be overridden per-resource."/>
+            </arg>
+          </arg>
+          <arg type="array<object>" var="$body.residencyRemediationRequest.resources" options="resources" required="True">
+            <help short="The resources to remediate."/>
+            <item type="object">
+              <arg type="object" var="$body.residencyRemediationRequest.resources[].configuration" options="configuration" required="True">
+                <help short="The residency remediation configuration for this resource."/>
+                <arg type="string" var="$body.residencyRemediationRequest.resources[].configuration.sourceRegion" options="source-region" required="True">
+                  <help short="The current region of the resource."/>
+                </arg>
+                <arg type="string" var="$body.residencyRemediationRequest.resources[].configuration.targetResourceGroupName" options="target-resource-group-name">
+                  <help short="The resource group the remediated resource should be created in, if different from the source resource group."/>
+                </arg>
+              </arg>
+              <arg type="ResourceId" var="$body.residencyRemediationRequest.resources[].id" options="id" required="True">
+                <help short="The Azure Resource Manager resource ID of the resource to remediate."/>
+              </arg>
+            </item>
+          </arg>
+        </arg>
+      </argGroup>
+      <operation operationId="SovereignViewOperations_Remediate">
+        <longRunning finalStateVia="location"/>
+        <http path="/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/sovereignViews/{sovereignViewName}/remediate">
+          <request method="post">
+            <path>
+              <param type="string" name="resourceGroupName" arg="$Path.resourceGroupName" required="True">
+                <format maxLength="90" minLength="1"/>
+              </param>
+              <param type="string" name="sovereignViewName" arg="$Path.sovereignViewName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{3,64}$"/>
+              </param>
+              <param type="uuid" name="subscriptionId" arg="$Path.subscriptionId" required="True"/>
+            </path>
+            <query>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-10-31-preview&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+            <body>
+              <json>
+                <schema type="object" name="body" required="True" clientFlatten="True">
+                  <prop type="string" name="dimensionType" arg="$body.dimensionType" required="True">
+                    <enum>
+                      <item value="&quot;BusinessContinuity&quot;"/>
+                      <item value="&quot;ControlledNetworkExposure&quot;"/>
+                      <item value="&quot;DataResidency&quot;"/>
+                      <item value="&quot;EncryptionAtRest&quot;"/>
+                      <item value="&quot;EncryptionInTransit&quot;"/>
+                      <item value="&quot;EncryptionInUse&quot;"/>
+                    </enum>
+                  </prop>
+                  <prop type="object" name="residencyRemediationRequest" arg="$body.residencyRemediationRequest" required="True">
+                    <prop type="object" name="configuration" arg="$body.residencyRemediationRequest.configuration" required="True">
+                      <prop type="string" name="targetRegion" arg="$body.residencyRemediationRequest.configuration.targetRegion" required="True"/>
+                      <prop type="string" name="targetResourceGroupName" arg="$body.residencyRemediationRequest.configuration.targetResourceGroupName"/>
+                    </prop>
+                    <prop type="array<object>" name="resources" arg="$body.residencyRemediationRequest.resources" required="True" identifiers="id">
+                      <item type="object">
+                        <prop type="object" name="configuration" arg="$body.residencyRemediationRequest.resources[].configuration" required="True">
+                          <prop type="string" name="sourceRegion" arg="$body.residencyRemediationRequest.resources[].configuration.sourceRegion" required="True"/>
+                          <prop type="string" name="targetResourceGroupName" arg="$body.residencyRemediationRequest.resources[].configuration.targetResourceGroupName"/>
+                        </prop>
+                        <prop type="ResourceId" name="id" arg="$body.residencyRemediationRequest.resources[].id" required="True"/>
+                      </item>
+                    </prop>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </request>
+          <response statusCode="200">
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="error" cls="ErrorDetail_read">
+                    <prop readOnly="True" type="array<object>" name="additionalInfo">
+                      <item type="object">
+                        <prop readOnly="True" type="object" name="info">
+                          <additionalProp readOnly="True">
+                            <item type="any"/>
+                          </additionalProp>
+                        </prop>
+                        <prop readOnly="True" type="string" name="type"/>
+                      </item>
+                    </prop>
+                    <prop readOnly="True" type="string" name="code"/>
+                    <prop readOnly="True" type="array<@ErrorDetail_read>" name="details" identifiers="message target">
+                      <item type="@ErrorDetail_read"/>
+                    </prop>
+                    <prop readOnly="True" type="string" name="message"/>
+                    <prop readOnly="True" type="string" name="target"/>
+                  </prop>
+                  <prop type="string" name="remediationId" required="True"/>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response statusCode="202">
+            <header>
+              <item name="Location"/>
+              <item name="Retry-After"/>
+            </header>
+          </response>
+          <response isError="True">
+            <body>
+              <json>
+                <schema type="@MgmtErrorFormat"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>

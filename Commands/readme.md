@@ -428,6 +428,9 @@
 - [snapshot](/Commands/snapshot/readme.md)
 : Manage point-in-time copies of managed disks, native blobs, or other snapshots.
 
+- [sovereign](/Commands/sovereign/readme.md)
+: Manage Sovereign
+
 - [spatial-anchors-account](/Commands/spatial-anchors-account/readme.md)
 : Manage spatial anchor account with mixed reality.
 
