@@ -7,6 +7,9 @@ Manage HorizonDB Pool
 - [firewall-rule](/Commands/horizondb/cluster/pool/firewall-rule/readme.md)
 : Manage Firewall Rule
 
+- [node](/Commands/horizondb/cluster/pool/node/readme.md)
+: Inspect service-managed nodes in a HorizonDB pool.
+
 ## Commands
 
 - [create](/Commands/horizondb/cluster/pool/_create.md)
