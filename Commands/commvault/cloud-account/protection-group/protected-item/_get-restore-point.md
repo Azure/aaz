@@ -12,5 +12,5 @@ Get the restore points of a protected item.
 
 - Get the restore points of a protected item
     ```bash
-        commvault cloud-account protection-group protected-item get-restore-point --resource-group rg-commvault-demo --cloud-account-name contoso-commvault --protection-group-name vm-protection-group --protected-item-name vm-web-01
+        commvault cloud-account protection-group protected-item get-restore-point --resource-group rg-commvault-demo --cloud-account-name contoso-commvault --protection-group-name vm-protection-group --protected-item-name 40000000-aaaa-4bbb-8ccc-000000000000
     ```

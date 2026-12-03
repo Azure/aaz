@@ -12,6 +12,3 @@ Manage the protected items of a protection group.
 
 - [restore](/Commands/commvault/cloud-account/protection-group/protected-item/_restore.md)
 : Restore a protected item.
-
-- [show](/Commands/commvault/cloud-account/protection-group/protected-item/_show.md)
-: Get a protected item.

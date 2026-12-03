@@ -7,9 +7,6 @@ Manage the role mapping of a cloud account.
 - [create](/Commands/commvault/cloud-account/role-mapping/_create.md)
 : Create the role mapping of a cloud account.
 
-- [delete](/Commands/commvault/cloud-account/role-mapping/_delete.md)
-: Delete the role mapping of a cloud account.
-
 - [list](/Commands/commvault/cloud-account/role-mapping/_list.md)
 : List the role mappings of a cloud account.
 
