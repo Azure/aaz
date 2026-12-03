@@ -12,5 +12,5 @@ Create the service-created Microsoft Entra authentication method.
 
 - Disable Microsoft Entra authentication declaratively
     ```bash
-        horizondb cluster authentication microsoft-entra create --resource-group example-resource-group --cluster-name example-cluster --state Enabled
+        az horizondb cluster authentication microsoft-entra create --resource-group example-resource-group --cluster-name example-cluster --state Disabled
     ```

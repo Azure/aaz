@@ -15,6 +15,3 @@ Manage Microsoft Entra Administrator
 
 - [show](/Commands/horizondb/cluster/microsoft-entra-administrator/_show.md)
 : Get information about a PostgreSQL role that is a member of azure_pg_admin and mapped to a Microsoft Entra principal.
-
-- [update](/Commands/horizondb/cluster/microsoft-entra-administrator/_update.md)
-: Update a PostgreSQL role that is a member of azure_pg_admin and mapped to a Microsoft Entra principal.
