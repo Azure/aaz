@@ -19,9 +19,6 @@ Manage the storage of a cloud account.
 - [list](/Commands/commvault/cloud-account/storage/_list.md)
 : List the storages of a cloud account.
 
-- [refresh](/Commands/commvault/cloud-account/storage/_refresh.md)
-: Refresh the state of a storage from Commvault.
-
 - [show](/Commands/commvault/cloud-account/storage/_show.md)
 : Get a storage.
 
