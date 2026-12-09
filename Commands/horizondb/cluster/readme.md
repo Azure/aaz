@@ -7,6 +7,9 @@ Manage HorizonDB Cluster
 - [authentication](/Commands/horizondb/cluster/authentication/readme.md)
 : Manage authentication methods for a HorizonDB cluster.
 
+- [microsoft-entra-administrator](/Commands/horizondb/cluster/microsoft-entra-administrator/readme.md)
+: Manage Microsoft Entra Administrator
+
 - [pool](/Commands/horizondb/cluster/pool/readme.md)
 : Manage HorizonDB Pool
 
