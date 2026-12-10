@@ -10,6 +10,9 @@ Manage HorizonDB Pool
 - [maintenance-event](/Commands/horizondb/cluster/pool/maintenance-event/readme.md)
 : Manage Maintenance Event
 
+- [node](/Commands/horizondb/cluster/pool/node/readme.md)
+: Inspect service-managed nodes in a HorizonDB pool.
+
 ## Commands
 
 - [create](/Commands/horizondb/cluster/pool/_create.md)
