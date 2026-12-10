@@ -40,4 +40,4 @@ Manage Azure DocumentDB mongo clusters.
 : Get information about a mongo cluster.
 
 - [update](/Commands/documentdb/mongocluster/_update.md)
-: Update a mongo cluster. Update overwrites all properties for the resource. To only modify some of the properties, use PATCH.
+: Update a mongo cluster. Only the properties specified in the request are modified; all other properties are left unchanged (HTTP PATCH). Generic update arguments (--set, --add, --remove) are supported.
