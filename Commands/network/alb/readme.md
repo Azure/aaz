@@ -10,6 +10,12 @@ Manage and Configure Application Gateway for Containers
 - [frontend](/Commands/network/alb/frontend/readme.md)
 : Manage and Configure Frontends for Application Gateway for Containers resource
 
+- [private-endpoint-connection](/Commands/network/alb/private-endpoint-connection/readme.md)
+: Manage and Configure Private Endpoint Connections for Application Gateway for Containers resource
+
+- [private-link-resource](/Commands/network/alb/private-link-resource/readme.md)
+: Manage Private Link Resource for Application Gateway for Containers resource
+
 - [security-policy](/Commands/network/alb/security-policy/readme.md)
 : Manage and Configure Security Policies for Application Gateway for Containers resource
 
