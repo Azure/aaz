@@ -1,6 +1,8 @@
 # [Command] _sovereign sovereign-view remediate_
 
-Remediates the Sovereign View resource for the given Azure Resource Manager resource IDs.
+Generate a Data Residency remediation bundle for the specified Azure resources.
+
+After the operation completes, use the returned remediation ID with `remediation-result` to fetch the bundle. This action does not deploy the bundle or move resources.
 
 ## Versions
 
