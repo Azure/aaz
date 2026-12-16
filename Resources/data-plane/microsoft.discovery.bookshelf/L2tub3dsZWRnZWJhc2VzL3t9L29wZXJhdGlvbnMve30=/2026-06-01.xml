@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.bookshelf">
+  <resource id="/knowledgebases/{}/operations/{}" version="2026-06-01" swagger="data-plane:microsoft.discovery.bookshelf/discovery/ResourceProviders/Microsoft.Discovery.Bookshelf/Paths/L2tub3dsZWRnZUJhc2VzL3trbm93bGVkZ2VCYXNlTmFtZX0vb3BlcmF0aW9ucy97b3BlcmF0aW9uSWR9/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery bookshelf knowledge-base operation">
+    <command name="show" version="2026-06-01">
+      <resource id="/knowledgebases/{}/operations/{}" version="2026-06-01" swagger="data-plane:microsoft.discovery.bookshelf/discovery/ResourceProviders/Microsoft.Discovery.Bookshelf/Paths/L2tub3dsZWRnZUJhc2VzL3trbm93bGVkZ2VCYXNlTmFtZX0vb3BlcmF0aW9ucy97b3BlcmF0aW9uSWR9/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="string" var="$Path.knowledgeBaseName" options="knowledge-base-name" required="True">
+          <help short="The knowledgeBase name."/>
+          <format pattern="^[a-zA-Z0-9-]{1,24}$" maxLength="24"/>
+        </arg>
+        <arg type="string" var="$Path.operationId" options="operation-id" required="True">
+          <help short="The unique ID of the operation."/>
+          <format maxLength="38"/>
+        </arg>
+      </argGroup>
+      <operation operationId="KnowledgeBases_GetOperationStatus">
+        <http path="/knowledgeBases/{knowledgeBaseName}/operations/{operationId}">
+          <request method="get">
+            <path>
+              <param type="string" name="knowledgeBaseName" arg="$Path.knowledgeBaseName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{1,24}$" maxLength="24"/>
+              </param>
+              <param type="string" name="operationId" arg="$Path.operationId" required="True">
+                <format maxLength="38"/>
+              </param>
+            </path>
+            <query>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+          </request>
+          <response statusCode="200">
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="error" cls="AzureCoreFoundationsError_read">
+                    <prop type="string" name="code" required="True"/>
+                    <prop type="array<@AzureCoreFoundationsError_read>" name="details">
+                      <item type="@AzureCoreFoundationsError_read"/>
+                    </prop>
+                    <prop type="object" name="innererror" cls="AzureCoreFoundationsInnerError_read">
+                      <prop type="string" name="code"/>
+                      <prop type="@AzureCoreFoundationsInnerError_read" name="innererror"/>
+                    </prop>
+                    <prop type="string" name="message" required="True"/>
+                    <prop type="string" name="target"/>
+                  </prop>
+                  <prop type="string" name="id" required="True"/>
+                  <prop type="string" name="operationType" required="True">
+                    <enum>
+                      <item value="&quot;CancelIndexing&quot;"/>
+                      <item value="&quot;Delete&quot;"/>
+                      <item value="&quot;Indexing&quot;"/>
+                      <item value="&quot;Search&quot;"/>
+                    </enum>
+                  </prop>
+                  <prop type="string" name="status" required="True">
+                    <enum>
+                      <item value="&quot;Canceled&quot;"/>
+                      <item value="&quot;Failed&quot;"/>
+                      <item value="&quot;NotStarted&quot;"/>
+                      <item value="&quot;Running&quot;"/>
+                      <item value="&quot;Succeeded&quot;"/>
+                    </enum>
+                  </prop>
+                  <discriminator property="operationType" value="Indexing">
+                    <prop type="object" name="indexingResult">
+                      <prop type="object" name="metrics">
+                        <prop type="integer32" name="documentsFailed" required="True"/>
+                        <prop type="integer32" name="documentsProcessed" required="True"/>
+                        <prop type="integer32" name="documentsTotal" required="True"/>
+                        <prop type="dateTime" name="enrichmentEndTimeUtc">
+                          <format protocol="iso"/>
+                        </prop>
+                        <prop type="dateTime" name="enrichmentStartTimeUtc">
+                          <format protocol="iso"/>
+                        </prop>
+                        <prop type="dateTime" name="indexingEndTimeUtc">
+                          <format protocol="iso"/>
+                        </prop>
+                        <prop type="integer32" name="indexingPercentageComplete" required="True"/>
+                        <prop type="dateTime" name="indexingStartTimeUtc">
+                          <format protocol="iso"/>
+                        </prop>
+                      </prop>
+                      <prop type="string" name="runId" required="True"/>
+                    </prop>
+                  </discriminator>
+                  <discriminator property="operationType" value="Search">
+                    <prop type="object" name="searchResult">
+                      <prop type="array<object>" name="searchResults" required="True">
+                        <item type="object">
+                          <prop type="array<object>" name="citations">
+                            <item type="object">
+                              <prop type="integer32" name="endOffset"/>
+                              <prop type="string" name="fileName" required="True"/>
+                              <prop type="integer32" name="index"/>
+                              <prop type="integer32" name="startOffset"/>
+                              <prop type="string" name="type" required="True">
+                                <enum>
+                                  <item value="&quot;file_citation&quot;"/>
+                                </enum>
+                              </prop>
+                            </item>
+                          </prop>
+                          <prop type="string" name="text" required="True"/>
+                        </item>
+                      </prop>
+                    </prop>
+                  </discriminator>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>

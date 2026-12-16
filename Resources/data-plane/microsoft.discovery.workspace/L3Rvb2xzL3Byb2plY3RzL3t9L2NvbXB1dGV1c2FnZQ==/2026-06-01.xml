@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.workspace">
+  <resource id="/tools/projects/{}/computeusage" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX0vY29tcHV0ZVVzYWdl/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery workspace tool project compute-usage">
+    <command name="show" version="2026-06-01">
+      <resource id="/tools/projects/{}/computeusage" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX0vY29tcHV0ZVVzYWdl/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="string" var="$Path.projectName" options="project-name" required="True">
+          <help short="Name of the associated Project."/>
+          <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+        </arg>
+      </argGroup>
+      <operation operationId="Tools_GetComputeUsage">
+        <http path="/tools/projects/{projectName}/computeUsage">
+          <request method="get">
+            <path>
+              <param type="string" name="projectName" arg="$Path.projectName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+              </param>
+            </path>
+            <query>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+          </request>
+          <response statusCode="200">
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="supercomputers" required="True">
+                    <additionalProp>
+                      <item type="object">
+                        <prop type="integer64" name="activeJobs" required="True"/>
+                        <prop type="object" name="nodepools" required="True">
+                          <additionalProp>
+                            <item type="object">
+                              <prop type="string" name="allocatableCPUs" required="True"/>
+                              <prop type="string" name="allocatableGPUs" required="True"/>
+                              <prop type="string" name="allocatableMemory" required="True"/>
+                              <prop type="string" name="reservedCPUs" required="True"/>
+                              <prop type="string" name="reservedGPUs" required="True"/>
+                              <prop type="string" name="reservedMemory" required="True"/>
+                            </item>
+                          </additionalProp>
+                        </prop>
+                        <prop type="integer64" name="pendingJobs" required="True"/>
+                      </item>
+                    </additionalProp>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>

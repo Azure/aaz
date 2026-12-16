@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.workspace">
+  <resource id="/tools/projects/{}/operations/{}" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX0vb3BlcmF0aW9ucy97b3BlcmF0aW9uSWR9/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery workspace tool project operation">
+    <command name="show" version="2026-06-01">
+      <resource id="/tools/projects/{}/operations/{}" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX0vb3BlcmF0aW9ucy97b3BlcmF0aW9uSWR9/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="string" var="$Path.operationId" options="operation-id" required="True">
+          <help short="The unique ID of the operation."/>
+        </arg>
+        <arg type="string" var="$Path.projectName" options="project-name" required="True">
+          <help short="Name of the associated Project."/>
+          <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+        </arg>
+        <arg type="integer32" var="$Query.logCount" options="log-count">
+          <help short="Number of log lines to return (0-2500)."/>
+          <format maximum="2500" minimum="0"/>
+        </arg>
+      </argGroup>
+      <operation operationId="Tools_GetRunStatus">
+        <http path="/tools/projects/{projectName}/operations/{operationId}">
+          <request method="get">
+            <path>
+              <param type="string" name="operationId" arg="$Path.operationId" required="True"/>
+              <param type="string" name="projectName" arg="$Path.projectName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+              </param>
+            </path>
+            <query>
+              <param type="integer32" name="logCount" arg="$Query.logCount">
+                <format maximum="2500" minimum="0"/>
+              </param>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+          </request>
+          <response statusCode="200">
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="error" cls="AzureCoreFoundationsError_read">
+                    <prop type="string" name="code" required="True"/>
+                    <prop type="array<@AzureCoreFoundationsError_read>" name="details">
+                      <item type="@AzureCoreFoundationsError_read"/>
+                    </prop>
+                    <prop type="object" name="innererror" cls="AzureCoreFoundationsInnerError_read">
+                      <prop type="string" name="code"/>
+                      <prop type="@AzureCoreFoundationsInnerError_read" name="innererror"/>
+                    </prop>
+                    <prop type="string" name="message" required="True"/>
+                    <prop type="string" name="target"/>
+                  </prop>
+                  <prop type="string" name="id" required="True"/>
+                  <prop type="object" name="result">
+                    <prop readOnly="True" type="dateTime" name="completedAt">
+                      <format protocol="iso"/>
+                    </prop>
+                    <prop readOnly="True" type="dateTime" name="createdAt">
+                      <format protocol="iso"/>
+                    </prop>
+                    <prop type="string" name="createdBy"/>
+                    <prop type="string" name="debugInfo" required="True"/>
+                    <prop type="array<object>" name="outputData" required="True">
+                      <item type="object">
+                        <prop type="string" name="mountPath" required="True">
+                          <format pattern="^/.+$"/>
+                        </prop>
+                        <prop type="string" name="storageUri" required="True">
+                          <format pattern="^discovery://storageassets/.*$"/>
+                        </prop>
+                      </item>
+                    </prop>
+                    <prop type="string" name="runtimeDetails" required="True"/>
+                    <prop type="string" name="status"/>
+                    <prop type="object" name="toolReport">
+                      <prop type="string" name="logs"/>
+                      <prop type="integer32" name="percentageComplete" required="True"/>
+                      <prop type="object" name="statusInformation">
+                        <additionalProp>
+                          <item type="any"/>
+                        </additionalProp>
+                      </prop>
+                    </prop>
+                  </prop>
+                  <prop type="string" name="status" required="True">
+                    <enum>
+                      <item value="&quot;Canceled&quot;"/>
+                      <item value="&quot;Failed&quot;"/>
+                      <item value="&quot;NotStarted&quot;"/>
+                      <item value="&quot;Running&quot;"/>
+                      <item value="&quot;Succeeded&quot;"/>
+                    </enum>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>

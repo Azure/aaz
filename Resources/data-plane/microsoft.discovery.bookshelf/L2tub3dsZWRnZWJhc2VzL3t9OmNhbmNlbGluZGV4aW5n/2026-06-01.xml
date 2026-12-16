@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.bookshelf">
+  <resource id="/knowledgebases/{}:cancelindexing" version="2026-06-01" swagger="data-plane:microsoft.discovery.bookshelf/discovery/ResourceProviders/Microsoft.Discovery.Bookshelf/Paths/L2tub3dsZWRnZUJhc2VzL3trbm93bGVkZ2VCYXNlTmFtZX06Y2FuY2VsSW5kZXhpbmc=/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery bookshelf knowledge-base">
+    <command name="cancel-indexing" version="2026-06-01">
+      <resource id="/knowledgebases/{}:cancelindexing" version="2026-06-01" swagger="data-plane:microsoft.discovery.bookshelf/discovery/ResourceProviders/Microsoft.Discovery.Bookshelf/Paths/L2tub3dsZWRnZUJhc2VzL3trbm93bGVkZ2VCYXNlTmFtZX06Y2FuY2VsSW5kZXhpbmc=/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="dateTime" var="$Header.Repeatability-First-Sent" options="repeatability-first-sent">
+          <help short="Specifies the date and time at which the request was first created."/>
+          <format protocol="iso"/>
+        </arg>
+        <arg type="string" var="$Header.Repeatability-Request-ID" options="repeatability-request-id">
+          <help short="An opaque, globally-unique, client-generated string identifier for the request."/>
+        </arg>
+        <arg type="string" var="$Path.knowledgeBaseName" options="knowledge-base-name" required="True">
+          <help short="The knowledgeBase name."/>
+          <format pattern="^[a-zA-Z0-9-]{1,24}$" maxLength="24"/>
+        </arg>
+      </argGroup>
+      <operation operationId="KnowledgeBases_CancelIndexing">
+        <longRunning finalStateVia="azure-async-operation"/>
+        <http path="/knowledgeBases/{knowledgeBaseName}:cancelIndexing">
+          <request method="post">
+            <path>
+              <param type="string" name="knowledgeBaseName" arg="$Path.knowledgeBaseName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{1,24}$" maxLength="24"/>
+              </param>
+            </path>
+            <query>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+            <header clientRequestId="x-ms-client-request-id">
+              <param type="dateTime" name="Repeatability-First-Sent" arg="$Header.Repeatability-First-Sent">
+                <format protocol="iso"/>
+              </param>
+              <param type="string" name="Repeatability-Request-ID" arg="$Header.Repeatability-Request-ID"/>
+            </header>
+          </request>
+          <response statusCode="202">
+            <header>
+              <item name="Operation-Location"/>
+              <item name="Repeatability-Result"/>
+              <item name="x-ms-client-request-id"/>
+            </header>
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="error" cls="AzureCoreFoundationsError_read">
+                    <prop type="string" name="code" required="True"/>
+                    <prop type="array<@AzureCoreFoundationsError_read>" name="details">
+                      <item type="@AzureCoreFoundationsError_read"/>
+                    </prop>
+                    <prop type="object" name="innererror" cls="AzureCoreFoundationsInnerError_read">
+                      <prop type="string" name="code"/>
+                      <prop type="@AzureCoreFoundationsInnerError_read" name="innererror"/>
+                    </prop>
+                    <prop type="string" name="message" required="True"/>
+                    <prop type="string" name="target"/>
+                  </prop>
+                  <prop type="string" name="id" required="True"/>
+                  <prop type="object" name="result">
+                    <prop type="string" name="runId" required="True"/>
+                  </prop>
+                  <prop type="string" name="status" required="True">
+                    <enum>
+                      <item value="&quot;Canceled&quot;"/>
+                      <item value="&quot;Failed&quot;"/>
+                      <item value="&quot;NotStarted&quot;"/>
+                      <item value="&quot;Running&quot;"/>
+                      <item value="&quot;Succeeded&quot;"/>
+                    </enum>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>

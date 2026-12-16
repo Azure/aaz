@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.workspace">
+  <resource id="/projects/{}/investigations" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Byb2plY3RzL3twcm9qZWN0TmFtZX0vaW52ZXN0aWdhdGlvbnM=/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery workspace project investigation">
+    <command name="list" version="2026-06-01">
+      <resource id="/projects/{}/investigations" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Byb2plY3RzL3twcm9qZWN0TmFtZX0vaW52ZXN0aWdhdGlvbnM=/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="string" var="$Path.projectName" options="project-name" required="True">
+          <help short="The project name."/>
+          <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+        </arg>
+        <arg type="dateTime" var="$Query.createdSince" options="created-since">
+          <help short="The oldest creation timestamp to keep"/>
+          <format protocol="iso"/>
+        </arg>
+        <arg type="integer32" var="$Query.maxpagesize" options="maxpagesize">
+          <help short="The maximum number of result items per page."/>
+        </arg>
+        <arg type="integer32" var="$Query.skip" options="skip">
+          <help short="The number of result items to skip."/>
+          <default value="0"/>
+        </arg>
+        <arg type="integer32" var="$Query.top" options="top">
+          <help short="The number of result items to return."/>
+        </arg>
+      </argGroup>
+      <operation operationId="Investigations_List">
+        <http path="/projects/{projectName}/investigations">
+          <request method="get">
+            <path>
+              <param type="string" name="projectName" arg="$Path.projectName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+              </param>
+            </path>
+            <query>
+              <param type="dateTime" name="createdSince" arg="$Query.createdSince">
+                <format protocol="iso"/>
+              </param>
+              <param type="integer32" name="maxpagesize" arg="$Query.maxpagesize"/>
+              <param type="integer32" name="skip" arg="$Query.skip">
+                <default value="0"/>
+              </param>
+              <param type="integer32" name="top" arg="$Query.top"/>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+          </request>
+          <response statusCode="200">
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="string" name="nextLink"/>
+                  <prop type="array<object>" name="value" required="True">
+                    <item type="object">
+                      <prop readOnly="True" type="dateTime" name="createdAt">
+                        <format protocol="iso"/>
+                      </prop>
+                      <prop readOnly="True" type="string" name="createdBy"/>
+                      <prop readOnly="True" type="string" name="createdByType">
+                        <enum>
+                          <item value="&quot;Application&quot;"/>
+                          <item value="&quot;System&quot;"/>
+                          <item value="&quot;User&quot;"/>
+                        </enum>
+                      </prop>
+                      <prop type="string" name="description"/>
+                      <prop type="string" name="displayName"/>
+                      <prop readOnly="True" type="dateTime" name="lastModifiedAt">
+                        <format protocol="iso"/>
+                      </prop>
+                      <prop readOnly="True" type="string" name="lastModifiedBy"/>
+                      <prop readOnly="True" type="string" name="lastModifiedByType">
+                        <enum>
+                          <item value="&quot;Application&quot;"/>
+                          <item value="&quot;System&quot;"/>
+                          <item value="&quot;User&quot;"/>
+                        </enum>
+                      </prop>
+                      <prop readOnly="True" type="string" name="name">
+                        <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+                      </prop>
+                      <prop readOnly="True" type="string" name="projectName">
+                        <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+                      </prop>
+                      <prop readOnly="True" type="string" name="status">
+                        <enum>
+                          <item value="&quot;Created&quot;"/>
+                          <item value="&quot;Failed&quot;"/>
+                          <item value="&quot;Validated&quot;"/>
+                        </enum>
+                      </prop>
+                      <prop type="array<object>" name="tags">
+                        <item type="object">
+                          <prop type="string" name="key"/>
+                          <prop type="string" name="value"/>
+                        </item>
+                      </prop>
+                    </item>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="array" ref="$Instance.value" clientFlatten="True" nextLink="$Instance.nextLink"/>
+    </command>
+  </commandGroup>
+</CodeGen>

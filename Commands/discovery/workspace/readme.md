@@ -7,6 +7,9 @@ Manage workspaces, projects, and chat model deployments.
 - [chat-model-deployment](/Commands/discovery/workspace/chat-model-deployment/readme.md)
 : Manage Chat Model Deployment
 
+- [conversation](/Commands/discovery/workspace/conversation/readme.md)
+: Manage Conversation
+
 - [private-endpoint-connection](/Commands/discovery/workspace/private-endpoint-connection/readme.md)
 : Manage Private Endpoint Connection
 
@@ -15,6 +18,9 @@ Manage workspaces, projects, and chat model deployments.
 
 - [project](/Commands/discovery/workspace/project/readme.md)
 : Manage Project
+
+- [tool](/Commands/discovery/workspace/tool/readme.md)
+: Manage Tool
 
 ## Commands
 
