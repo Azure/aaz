@@ -2,6 +2,11 @@
 
 Manage Project
 
+## Subgroups
+
+- [investigation](/Commands/discovery/workspace/project/investigation/readme.md)
+: Manage Investigation
+
 ## Commands
 
 - [create](/Commands/discovery/workspace/project/_create.md)

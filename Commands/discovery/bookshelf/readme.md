@@ -4,6 +4,9 @@ Manage bookshelves.
 
 ## Subgroups
 
+- [knowledge-base](/Commands/discovery/bookshelf/knowledge-base/readme.md)
+: Manage Knowledge Base
+
 - [private-endpoint-connection](/Commands/discovery/bookshelf/private-endpoint-connection/readme.md)
 : Manage Private Endpoint Connection
 

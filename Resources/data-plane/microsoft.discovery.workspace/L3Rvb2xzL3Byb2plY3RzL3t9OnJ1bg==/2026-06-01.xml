@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CodeGen plane="data-plane:microsoft.discovery.workspace">
+  <resource id="/tools/projects/{}:run" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX06cnVu/V/MjAyNi0wNi0wMQ=="/>
+  <commandGroup name="discovery workspace tool project">
+    <command name="run" version="2026-06-01">
+      <resource id="/tools/projects/{}:run" version="2026-06-01" swagger="data-plane:microsoft.discovery.workspace/discovery/ResourceProviders/Microsoft.Discovery.Workspace/Paths/L3Rvb2xzL3Byb2plY3RzL3twcm9qZWN0TmFtZX06cnVu/V/MjAyNi0wNi0wMQ=="/>
+      <argGroup name="">
+        <arg type="string" var="$Path.projectName" options="project-name" required="True">
+          <help short="Name of the associated Project."/>
+          <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+        </arg>
+      </argGroup>
+      <argGroup name="Body">
+        <arg type="string" var="$body.command" options="command" group="Body">
+          <help short="Command to pass to tool container entrypoint.  If the tool has multiple containers defined, this command is executed on all of them.  If omitted, all containers execute their raw entrypoints.  This command is parsed into an argument list which is passed to the underlying container runtime. For example, if the command is &quot;python /code/wrapper.py --input /inputs/abcdef-input-1/input.txt --output /outputs/abcdef-output-1&quot;, then the container runtime will receive the following argument list: [&quot;python&quot;, &quot;/code/wrapper.py&quot;, &quot;--input&quot;, &quot;/inputs/abcdef-input-1/input.txt&quot;, &quot;--output&quot;, &quot;/outputs/abcdef-output-1&quot;]  The container's entrypoint is not overridden. In Docker terminology, the above argument list becomes the CMD, not the ENTRYPOINT of the launched container.  Our parsing includes the following limited interpretation of special characters: - The only special characters are &quot; ' and \. - Backslashes `\` escape the next character if that character is a special character, preserving its literal value. - Double quotes `&quot;` preserve everything inside them literally, with the exception of the characters &quot; and \, which must be escaped with a backslash `\`. Unmatched quotes will throw an error. - Single quotes `'` preserve everything inside them literally. A single-quote cannot occur within single-quotes. Unmatched quotes will throw an error.  If you wish to run a command that relies on shell features such as globbing or output redirection, you either need to: - use a container with an entrypoint that is a shell (e.g. `/bin/sh` or `/bin/bash`) and pass a command which is valid for that shell e.g. `-c 'python /code/wrapper.py --input /inputs/abcdef-input-1/* --output /outputs/abcdef-output-1'` - use a container which has a shell installed, and include the shell in the command, e.g. `sh -c &quot;python /code/wrapper.py --input /inputs/abcdef-input-1/* --output /outputs/abcdef-output-1&quot;`"/>
+        </arg>
+        <arg type="array<object>" var="$body.environmentVariables" options="environment-variables" group="Body">
+          <help short="Optional environment variables to set in the tool container. This must not contain any secrets."/>
+          <format maxLength="50"/>
+          <item type="object">
+            <arg type="string" var="$body.environmentVariables[].name" options="name" required="True">
+              <help short="Name of the environment variable. This must not contain any secrets."/>
+              <format pattern="^[A-Za-z_][A-Za-z0-9_]*$"/>
+            </arg>
+            <arg type="string" var="$body.environmentVariables[].value" options="value">
+              <help short="Value of the environment variable. This must not contain any secrets."/>
+              <format maxLength="8192"/>
+            </arg>
+          </item>
+        </arg>
+        <arg type="object" var="$body.infraOverrides" options="infra-overrides" group="Body">
+          <help short="Override the infrastructure requirements in the tool definitions."/>
+          <arg type="string" var="$body.infraOverrides.cpu" options="cpu">
+            <help short="Override CPU requirements (e.g. 1, or 500m for 500 milli-CPUs)"/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.gpu" options="gpu">
+            <help short="Override GPU count requirements."/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.imageUri" options="image-uri">
+            <help short="Override the image to use for this tool run."/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.maxCpu" options="max-cpu">
+            <help short="Override the maximum CPU allowed for the tool run (e.g. 1, or 500m for 500 milli-CPUs)"/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.maxGpu" options="max-gpu">
+            <help short="Override the maximum GPU count allowed for the tool run"/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.maxRam" options="max-ram">
+            <help short="Override the maximum RAM allowed for the tool run (e.g. 500Mi or 1Gi)"/>
+          </arg>
+          <arg type="string" var="$body.infraOverrides.ram" options="ram">
+            <help short="Override RAM requirements (e.g. 500Mi or 1Gi)."/>
+          </arg>
+          <arg type="integer32" var="$body.infraOverrides.replicaCount" options="replica-count">
+            <help short="Override the number of replicas of the tool image to run."/>
+          </arg>
+        </arg>
+        <arg type="array<object>" var="$body.inlineFiles" options="inline-files" group="Body">
+          <help short="Encoded inline files to be mounted into the container, e.g. for generated code."/>
+          <format maxLength="10"/>
+          <item type="object">
+            <arg type="string" var="$body.inlineFiles[].encodedFile" options="encoded-file" required="True">
+              <help short="File contents: Compressed using .gz then base64-encoded."/>
+              <format maxLength="100000"/>
+            </arg>
+            <arg type="string" var="$body.inlineFiles[].mountPath" options="mount-path" required="True">
+              <help short="Absolute path within the container at which to mount this file."/>
+              <format pattern="^/.+$"/>
+            </arg>
+          </item>
+        </arg>
+        <arg type="array<object>" var="$body.inputData" options="input-data" group="Body">
+          <help short="Input data references and mount paths."/>
+          <item type="object">
+            <arg type="string" var="$body.inputData[].mountPath" options="mount-path" required="True">
+              <help short="Absolute path within the container at which to mount this input."/>
+              <format pattern="^/.+$"/>
+            </arg>
+            <arg type="string" var="$body.inputData[].mountProtocol" options="mount-protocol">
+              <help short="The protocol to use for mounting this storage. Overrides any value specified on the storage container."/>
+              <enum>
+                <item name="BlobfuseCaching" value="&quot;BlobfuseCaching&quot;"/>
+                <item name="NFS" value="&quot;NFS&quot;"/>
+              </enum>
+            </arg>
+            <arg type="string" var="$body.inputData[].storageUri" options="storage-uri" required="True">
+              <help short="URI of input data to mount."/>
+              <format pattern="^discovery://storageassets/.*$"/>
+            </arg>
+          </item>
+        </arg>
+        <arg type="array<ResourceId>" var="$body.nodePoolIds" options="node-pool-ids" required="True" group="Body">
+          <help short="IDs of NodePools to use for this run."/>
+          <item type="ResourceId"/>
+        </arg>
+        <arg type="array<object>" var="$body.outputData" options="output-data" group="Body">
+          <help short="Output data references and mount paths."/>
+          <item type="object">
+            <arg type="string" var="$body.outputData[].mountPath" options="mount-path" required="True">
+              <help short="Absolute path within the container from which to collect output data."/>
+              <format pattern="^/.+$"/>
+            </arg>
+            <arg type="string" var="$body.outputData[].mountProtocol" options="mount-protocol">
+              <help short="The protocol to use for mounting this storage. Overrides any value specified on the storage container."/>
+              <enum>
+                <item name="BlobfuseCaching" value="&quot;BlobfuseCaching&quot;"/>
+                <item name="NFS" value="&quot;NFS&quot;"/>
+              </enum>
+            </arg>
+            <arg type="string" var="$body.outputData[].storageUri" options="storage-uri" required="True">
+              <help short="URI of location to persist output to."/>
+              <format pattern="^discovery://storageassets/.*$"/>
+            </arg>
+          </item>
+        </arg>
+        <arg type="ResourceId" var="$body.toolId" options="tool-id" required="True" group="Body">
+          <help short="ID of the tool to execute"/>
+        </arg>
+      </argGroup>
+      <operation operationId="Tools_Run">
+        <longRunning finalStateVia="azure-async-operation"/>
+        <http path="/tools/projects/{projectName}:run">
+          <request method="post">
+            <path>
+              <param type="string" name="projectName" arg="$Path.projectName" required="True">
+                <format pattern="^[a-zA-Z0-9-]{3,24}$" maxLength="24"/>
+              </param>
+            </path>
+            <query>
+              <const readOnly="True" const="True" type="string" name="api-version" required="True">
+                <default value="&quot;2026-06-01&quot;"/>
+                <format minLength="1"/>
+              </const>
+            </query>
+            <body>
+              <json>
+                <schema type="object" name="body" required="True" clientFlatten="True">
+                  <prop type="string" name="command" arg="$body.command"/>
+                  <prop type="array<object>" name="environmentVariables" arg="$body.environmentVariables">
+                    <format maxLength="50"/>
+                    <item type="object">
+                      <prop type="string" name="name" arg="$body.environmentVariables[].name" required="True">
+                        <format pattern="^[A-Za-z_][A-Za-z0-9_]*$"/>
+                      </prop>
+                      <prop type="string" name="value" arg="$body.environmentVariables[].value">
+                        <format maxLength="8192"/>
+                      </prop>
+                    </item>
+                  </prop>
+                  <prop type="object" name="infraOverrides" arg="$body.infraOverrides">
+                    <prop type="string" name="cpu" arg="$body.infraOverrides.cpu"/>
+                    <prop type="string" name="gpu" arg="$body.infraOverrides.gpu"/>
+                    <prop type="string" name="imageUri" arg="$body.infraOverrides.imageUri"/>
+                    <prop type="string" name="maxCpu" arg="$body.infraOverrides.maxCpu"/>
+                    <prop type="string" name="maxGpu" arg="$body.infraOverrides.maxGpu"/>
+                    <prop type="string" name="maxRam" arg="$body.infraOverrides.maxRam"/>
+                    <prop type="string" name="ram" arg="$body.infraOverrides.ram"/>
+                    <prop type="integer32" name="replicaCount" arg="$body.infraOverrides.replicaCount"/>
+                  </prop>
+                  <prop type="array<object>" name="inlineFiles" arg="$body.inlineFiles">
+                    <format maxLength="10"/>
+                    <item type="object">
+                      <prop type="string" name="encodedFile" arg="$body.inlineFiles[].encodedFile" required="True">
+                        <format maxLength="100000"/>
+                      </prop>
+                      <prop type="string" name="mountPath" arg="$body.inlineFiles[].mountPath" required="True">
+                        <format pattern="^/.+$"/>
+                      </prop>
+                    </item>
+                  </prop>
+                  <prop type="array<object>" name="inputData" arg="$body.inputData">
+                    <item type="object">
+                      <prop type="string" name="mountPath" arg="$body.inputData[].mountPath" required="True">
+                        <format pattern="^/.+$"/>
+                      </prop>
+                      <prop type="string" name="mountProtocol" arg="$body.inputData[].mountProtocol">
+                        <enum>
+                          <item value="&quot;BlobfuseCaching&quot;"/>
+                          <item value="&quot;NFS&quot;"/>
+                        </enum>
+                      </prop>
+                      <prop type="string" name="storageUri" arg="$body.inputData[].storageUri" required="True">
+                        <format pattern="^discovery://storageassets/.*$"/>
+                      </prop>
+                    </item>
+                  </prop>
+                  <prop type="array<ResourceId>" name="nodePoolIds" arg="$body.nodePoolIds" required="True">
+                    <item type="ResourceId"/>
+                  </prop>
+                  <prop type="array<object>" name="outputData" arg="$body.outputData">
+                    <item type="object">
+                      <prop type="string" name="mountPath" arg="$body.outputData[].mountPath" required="True">
+                        <format pattern="^/.+$"/>
+                      </prop>
+                      <prop type="string" name="mountProtocol" arg="$body.outputData[].mountProtocol">
+                        <enum>
+                          <item value="&quot;BlobfuseCaching&quot;"/>
+                          <item value="&quot;NFS&quot;"/>
+                        </enum>
+                      </prop>
+                      <prop type="string" name="storageUri" arg="$body.outputData[].storageUri" required="True">
+                        <format pattern="^discovery://storageassets/.*$"/>
+                      </prop>
+                    </item>
+                  </prop>
+                  <prop type="ResourceId" name="toolId" arg="$body.toolId" required="True"/>
+                </schema>
+              </json>
+            </body>
+          </request>
+          <response statusCode="202">
+            <header>
+              <item name="Operation-Location"/>
+            </header>
+            <body>
+              <json var="$Instance">
+                <schema type="object">
+                  <prop type="object" name="error" cls="AzureCoreFoundationsError_read">
+                    <prop type="string" name="code" required="True"/>
+                    <prop type="array<@AzureCoreFoundationsError_read>" name="details">
+                      <item type="@AzureCoreFoundationsError_read"/>
+                    </prop>
+                    <prop type="object" name="innererror" cls="AzureCoreFoundationsInnerError_read">
+                      <prop type="string" name="code"/>
+                      <prop type="@AzureCoreFoundationsInnerError_read" name="innererror"/>
+                    </prop>
+                    <prop type="string" name="message" required="True"/>
+                    <prop type="string" name="target"/>
+                  </prop>
+                  <prop type="string" name="id" required="True"/>
+                  <prop type="object" name="result">
+                    <prop readOnly="True" type="dateTime" name="completedAt">
+                      <format protocol="iso"/>
+                    </prop>
+                    <prop readOnly="True" type="dateTime" name="createdAt">
+                      <format protocol="iso"/>
+                    </prop>
+                    <prop type="string" name="createdBy"/>
+                    <prop type="string" name="debugInfo" required="True"/>
+                    <prop type="array<object>" name="outputData" required="True">
+                      <item type="object">
+                        <prop type="string" name="mountPath" required="True">
+                          <format pattern="^/.+$"/>
+                        </prop>
+                        <prop type="string" name="storageUri" required="True">
+                          <format pattern="^discovery://storageassets/.*$"/>
+                        </prop>
+                      </item>
+                    </prop>
+                    <prop type="string" name="runtimeDetails" required="True"/>
+                    <prop type="string" name="status"/>
+                    <prop type="object" name="toolReport">
+                      <prop type="string" name="logs"/>
+                      <prop type="integer32" name="percentageComplete" required="True"/>
+                      <prop type="object" name="statusInformation">
+                        <additionalProp>
+                          <item type="any"/>
+                        </additionalProp>
+                      </prop>
+                    </prop>
+                  </prop>
+                  <prop type="string" name="status" required="True">
+                    <enum>
+                      <item value="&quot;Canceled&quot;"/>
+                      <item value="&quot;Failed&quot;"/>
+                      <item value="&quot;NotStarted&quot;"/>
+                      <item value="&quot;Running&quot;"/>
+                      <item value="&quot;Succeeded&quot;"/>
+                    </enum>
+                  </prop>
+                </schema>
+              </json>
+            </body>
+          </response>
+          <response isError="True">
+            <header>
+              <item name="x-ms-error-code"/>
+            </header>
+            <body>
+              <json>
+                <schema type="@ODataV4Format"/>
+              </json>
+            </body>
+          </response>
+        </http>
+      </operation>
+      <output type="object" ref="$Instance" clientFlatten="True"/>
+    </command>
+  </commandGroup>
+</CodeGen>
