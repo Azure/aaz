@@ -4,6 +4,9 @@ Manage Edge cluster
 
 ## Subgroups
 
+- [capacityprofile](/Commands/networkcloud/edgecluster/capacityprofile/readme.md)
+: Manage Capacity Profile
+
 - [node](/Commands/networkcloud/edgecluster/node/readme.md)
 : Manage Edge cluster's node
 
@@ -20,6 +23,12 @@ Manage Edge cluster
 
 - [list-cluster-user-credential](/Commands/networkcloud/edgecluster/_list-cluster-user-credential.md)
 : Generates and returns the kubernetes configuration credentials for the edge cluster.
+
+- [rotate-credential](/Commands/networkcloud/edgecluster/_rotate-credential.md)
+: Rotate the specified edge cluster credential.
+
+- [scan-runtime](/Commands/networkcloud/edgecluster/_scan-runtime.md)
+: Triggers the execution of a runtime protection scan to detect and remediate detected issues, in accordance with the edge cluster configuration.
 
 - [show](/Commands/networkcloud/edgecluster/_show.md)
 : Get properties of the provided the edge cluster.
