@@ -190,3 +190,25 @@ Restart the provided virtual machine.
     ```bash
         networkcloud virtualmachine restart --resource-group "resourceGroupName" --name "virtualMachineName"
     ```
+
+### [2026-09-01-preview](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcmVzb3VyY2Vncm91cHMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5uZXR3b3JrY2xvdWQvdmlydHVhbG1hY2hpbmVzL3t9L3Jlc3RhcnQ=/2026-09-01-preview.xml) **Preview**
+
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/virtualmachines/{}/restart 2026-09-01-preview -->
+
+#### examples
+
+- Restart virtual machine
+    ```bash
+        networkcloud virtualmachine restart --resource-group "resourceGroupName" --name "virtualMachineName"
+    ```
+
+### [2027-02-01-preview](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcmVzb3VyY2Vncm91cHMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5uZXR3b3JrY2xvdWQvdmlydHVhbG1hY2hpbmVzL3t9L3Jlc3RhcnQ=/2027-02-01-preview.xml) **Preview**
+
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/virtualmachines/{}/restart 2027-02-01-preview -->
+
+#### examples
+
+- Restart virtual machine
+    ```bash
+        networkcloud virtualmachine restart --resource-group "resourceGroupName" --name "virtualMachineName"
+    ```

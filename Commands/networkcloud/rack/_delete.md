@@ -79,3 +79,25 @@ All customer initiated requests will be rejected as the life cycle of this resou
     ```bash
         networkcloud rack delete --resource-group resourceGroupName --rack-name rackName
     ```
+
+### [2026-09-01-preview](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcmVzb3VyY2Vncm91cHMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5uZXR3b3JrY2xvdWQvcmFja3Mve30=/2026-09-01-preview.xml) **Preview**
+
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/racks/{} 2026-09-01-preview -->
+
+#### examples
+
+- Delete rack
+    ```bash
+        networkcloud rack delete --resource-group resourceGroupName --rack-name rackName
+    ```
+
+### [2027-02-01-preview](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcmVzb3VyY2Vncm91cHMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5uZXR3b3JrY2xvdWQvcmFja3Mve30=/2027-02-01-preview.xml) **Preview**
+
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/racks/{} 2027-02-01-preview -->
+
+#### examples
+
+- Delete rack
+    ```bash
+        networkcloud rack delete --resource-group resourceGroupName --rack-name rackName
+    ```
