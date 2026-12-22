@@ -9,3 +9,6 @@ Commands to list and show host resources.
 
 - [show](/Commands/vmware/cluster/host/_show.md)
 : Get a host by name in a cluster.
+
+- [update](/Commands/vmware/cluster/host/_update.md)
+: Update licenses on a host in a cluster.
