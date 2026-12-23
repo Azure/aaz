@@ -36,3 +36,6 @@ Manage Collaboration
 
 - [update](/Commands/managedcleanroom/collaboration/_update.md)
 : Update tags on a collaboration.
+
+- [upgrade](/Commands/managedcleanroom/collaboration/_upgrade.md)
+: Upgrades the collaboration to the release selected by the service.
