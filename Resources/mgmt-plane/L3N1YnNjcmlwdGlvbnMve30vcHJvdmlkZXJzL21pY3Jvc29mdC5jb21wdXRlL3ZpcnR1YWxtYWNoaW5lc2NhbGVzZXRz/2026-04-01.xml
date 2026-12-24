@@ -10,12 +10,6 @@
         <arg type="ResourceGroupName" var="$Path.resourceGroupName" options="resource-group g" idPart="resource_group"/>
         <arg type="SubscriptionId" var="$Path.subscriptionId" options="subscription" required="True" idPart="subscription"/>
       </argGroup>
-      <condition var="$Condition_VirtualMachineScaleSets_List">
-        <operator type="and">
-          <operator type="hasValue" arg="$Path.resourceGroupName"/>
-          <operator type="hasValue" arg="$Path.subscriptionId"/>
-        </operator>
-      </condition>
       <condition var="$Condition_VirtualMachineScaleSets_ListAll">
         <operator type="and">
           <operator type="hasValue" arg="$Path.subscriptionId"/>
@@ -24,13 +18,16 @@
           </operator>
         </operator>
       </condition>
-      <operation when="$Condition_VirtualMachineScaleSets_List" operationId="VirtualMachineScaleSets_List">
-        <http path="/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets">
+      <condition var="$Condition_VirtualMachineScaleSets_List">
+        <operator type="and">
+          <operator type="hasValue" arg="$Path.resourceGroupName"/>
+          <operator type="hasValue" arg="$Path.subscriptionId"/>
+        </operator>
+      </condition>
+      <operation when="$Condition_VirtualMachineScaleSets_ListAll" operationId="VirtualMachineScaleSets_ListAll">
+        <http path="/subscriptions/{subscriptionId}/providers/Microsoft.Compute/virtualMachineScaleSets">
           <request method="get">
             <path>
-              <param type="string" name="resourceGroupName" arg="$Path.resourceGroupName" required="True">
-                <format pattern="^[-\w\._\(\)]+$" maxLength="90" minLength="1"/>
-              </param>
               <param type="string" name="subscriptionId" arg="$Path.subscriptionId" required="True">
                 <format minLength="1"/>
               </param>
@@ -522,7 +519,7 @@
                             </prop>
                           </prop>
                           <prop type="object" name="osProfile">
-                            <prop type="string" name="adminPassword"/>
+                            <prop type="string" name="adminPassword" secret="True"/>
                             <prop type="string" name="adminUsername"/>
                             <prop type="boolean" name="allowExtensionOperations"/>
                             <prop type="string" name="computerNamePrefix"/>
@@ -957,10 +954,13 @@
           </response>
         </http>
       </operation>
-      <operation when="$Condition_VirtualMachineScaleSets_ListAll" operationId="VirtualMachineScaleSets_ListAll">
-        <http path="/subscriptions/{subscriptionId}/providers/Microsoft.Compute/virtualMachineScaleSets">
+      <operation when="$Condition_VirtualMachineScaleSets_List" operationId="VirtualMachineScaleSets_List">
+        <http path="/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets">
           <request method="get">
             <path>
+              <param type="string" name="resourceGroupName" arg="$Path.resourceGroupName" required="True">
+                <format pattern="^[-\w\._\(\)]+$" maxLength="90" minLength="1"/>
+              </param>
               <param type="string" name="subscriptionId" arg="$Path.subscriptionId" required="True">
                 <format minLength="1"/>
               </param>
@@ -1450,7 +1450,7 @@
                             </prop>
                           </prop>
                           <prop type="object" name="osProfile">
-                            <prop type="string" name="adminPassword"/>
+                            <prop type="string" name="adminPassword" secret="True"/>
                             <prop type="string" name="adminUsername"/>
                             <prop type="boolean" name="allowExtensionOperations"/>
                             <prop type="string" name="computerNamePrefix"/>
