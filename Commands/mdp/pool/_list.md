@@ -54,3 +54,20 @@ List all pools
     ```bash
         mdp pool list
     ```
+
+### [2026-06-02](/Resources/mgmt-plane/L3N1YnNjcmlwdGlvbnMve30vcHJvdmlkZXJzL21pY3Jvc29mdC5kZXZvcHNpbmZyYXN0cnVjdHVyZS9wb29scw==/2026-06-02.xml) **Stable**
+
+<!-- mgmt-plane /subscriptions/{}/providers/microsoft.devopsinfrastructure/pools 2026-06-02 -->
+<!-- mgmt-plane /subscriptions/{}/resourcegroups/{}/providers/microsoft.devopsinfrastructure/pools 2026-06-02 -->
+
+#### examples
+
+- List by resource group
+    ```bash
+        mdp pool list --resource-group "rg1"
+    ```
+
+- List by subscription
+    ```bash
+        mdp pool list
+    ```
