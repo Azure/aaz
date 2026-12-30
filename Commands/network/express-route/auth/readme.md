@@ -15,6 +15,9 @@ To learn more about ExpressRoute circuit authentication visit https://learn.micr
 - [list](/Commands/network/express-route/auth/_list.md)
 : List link authorizations of an ExpressRoute circuit.
 
+- [list-keys](/Commands/network/express-route/auth/_list-keys.md)
+: Get the authorization key of an ExpressRoute circuit authorization.
+
 - [show](/Commands/network/express-route/auth/_show.md)
 : Get the details of a link authorization of an ExpressRoute circuit.
 

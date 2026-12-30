@@ -13,6 +13,9 @@ Manage ExpressRoute ports authorzation.
 - [list](/Commands/network/express-route/port/authorization/_list.md)
 : List all authorizations in an express route port.
 
+- [list-keys](/Commands/network/express-route/port/authorization/_list-keys.md)
+: Get the authorization key of an ExpressRoute port authorization.
+
 - [show](/Commands/network/express-route/port/authorization/_show.md)
 : Get the specified authorization from the specified express route port.
 
